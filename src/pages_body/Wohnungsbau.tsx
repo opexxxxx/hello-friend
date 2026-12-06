@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Home, CheckCircle, Users, Clock, ArrowLeft, Phone } from "lucide-react";
@@ -9,26 +8,26 @@ const Wohnungsbau = () => {
     "Über 15 Jahre Erfahrung im Wohnungsbau",
     "Spezialisiert auf moderne Trockenbautechniken",
     "Zertifizierte Handwerker im Team",
-    "Bereits über 500 Wohnprojekte erfolgreich abgeschlossen"
+    "Bereits über 500 Wohnprojekte erfolgreich abgeschlossen",
   ];
 
   const services = [
     {
       title: "Raumaufteilung",
-      description: "Flexible Gestaltung von Wohnräumen durch professionelle Trennwände"
+      description: "Flexible Gestaltung von Wohnräumen durch professionelle Trennwände",
     },
     {
       title: "Schallschutz",
-      description: "Optimaler Lärmschutz zwischen Räumen für mehr Wohnkomfort"
+      description: "Optimaler Lärmschutz zwischen Räumen für mehr Wohnkomfort",
     },
     {
       title: "Wärmedämmung",
-      description: "Energieeffiziente Lösungen für besseres Raumklima"
+      description: "Energieeffiziente Lösungen für besseres Raumklima",
     },
     {
       title: "Brandschutz",
-      description: "Sichere Brandschutzwände nach aktuellen Bauvorschriften"
-    }
+      description: "Sichere Brandschutzwände nach aktuellen Bauvorschriften",
+    },
   ];
 
   return (
@@ -55,7 +54,9 @@ const Wohnungsbau = () => {
       {/* Team Expertise */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Warum unser Team die beste Wahl ist</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">
+            Warum unser Team die beste Wahl ist
+          </h2>
           <div className="max-w-4xl mx-auto">
             <div className="grid md:grid-cols-2 gap-8 mb-12">
               {teamExpertise.map((item, index) => (
@@ -65,20 +66,21 @@ const Wohnungsbau = () => {
                 </div>
               ))}
             </div>
-            
+
             <div className="bg-secondary/20 p-8 rounded-lg">
               <h3 className="text-2xl font-semibold mb-4 flex items-center">
                 <Users className="mr-3 h-6 w-6 text-primary" />
                 Unser Expertenteam
               </h3>
               <p className="text-muted-foreground mb-4">
-                Unser Team besteht aus hochqualifizierten Handwerkern, die sich auf modernen Trockenbau 
-                im Wohnungsbau spezialisiert haben. Jeder unserer Mitarbeiter bringt jahrelange Erfahrung 
-                und Leidenschaft für präzise Arbeit mit.
+                Unser Team besteht aus hochqualifizierten Handwerkern, die sich auf modernen
+                Trockenbau im Wohnungsbau spezialisiert haben. Jeder unserer Mitarbeiter bringt
+                jahrelange Erfahrung und Leidenschaft für präzise Arbeit mit.
               </p>
               <p className="text-muted-foreground">
-                Von der ersten Beratung bis zur finalen Übergabe stehen wir Ihnen mit Fachwissen und 
-                zuverlässigem Service zur Seite. Qualität und Kundenzufriedenheit haben für uns oberste Priorität.
+                Von der ersten Beratung bis zur finalen Übergabe stehen wir Ihnen mit Fachwissen und
+                zuverlässigem Service zur Seite. Qualität und Kundenzufriedenheit haben für uns
+                oberste Priorität.
               </p>
             </div>
           </div>
@@ -96,9 +98,7 @@ const Wohnungsbau = () => {
                   <CardTitle className="text-xl">{service.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className="text-base">
-                    {service.description}
-                  </CardDescription>
+                  <CardDescription className="text-base">{service.description}</CardDescription>
                 </CardContent>
               </Card>
             ))}
@@ -112,11 +112,31 @@ const Wohnungsbau = () => {
           <h2 className="text-3xl font-bold text-center mb-12">Unser Wohnungsbau-Prozess</h2>
           <div className="max-w-4xl mx-auto space-y-8">
             {[
-              { step: "1", title: "Persönliche Beratung", description: "Kostenlose Vor-Ort-Beratung und Analyse Ihrer Wohnwünsche" },
-              { step: "2", title: "Detailplanung", description: "Professionelle Planung mit 3D-Visualisierung Ihrer neuen Räume" },
-              { step: "3", title: "Materialauswahl", description: "Gemeinsame Auswahl hochwertiger Materialien für Ihr Projekt" },
-              { step: "4", title: "Präzise Ausführung", description: "Fachgerechte Umsetzung durch unser erfahrenes Handwerkerteam" },
-              { step: "5", title: "Qualitätskontrolle", description: "Abschlusskontrolle und professionelle Übergabe" }
+              {
+                step: "1",
+                title: "Persönliche Beratung",
+                description: "Kostenlose Vor-Ort-Beratung und Analyse Ihrer Wohnwünsche",
+              },
+              {
+                step: "2",
+                title: "Detailplanung",
+                description: "Professionelle Planung mit 3D-Visualisierung Ihrer neuen Räume",
+              },
+              {
+                step: "3",
+                title: "Materialauswahl",
+                description: "Gemeinsame Auswahl hochwertiger Materialien für Ihr Projekt",
+              },
+              {
+                step: "4",
+                title: "Präzise Ausführung",
+                description: "Fachgerechte Umsetzung durch unser erfahrenes Handwerkerteam",
+              },
+              {
+                step: "5",
+                title: "Qualitätskontrolle",
+                description: "Abschlusskontrolle und professionelle Übergabe",
+              },
             ].map((item, index) => (
               <div key={index} className="flex items-start space-x-6 p-6 bg-card rounded-lg">
                 <div className="flex-shrink-0 w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold text-lg">
@@ -137,7 +157,8 @@ const Wohnungsbau = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-6">Bereit für Ihr Wohnungsbau-Projekt?</h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Lassen Sie uns gemeinsam Ihre Wohnträume verwirklichen. Kontaktieren Sie uns für eine kostenlose Beratung.
+            Lassen Sie uns gemeinsam Ihre Wohnträume verwirklichen. Kontaktieren Sie uns für eine
+            kostenlose Beratung.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/#contact">

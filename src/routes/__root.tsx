@@ -37,7 +37,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -84,8 +84,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Mario Handwerker" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/20370c82-5080-43bf-9371-ccbec5e7da09/id-preview-e3627301--671b4bbd-b052-4b01-8e2e-958d08f8e500.lovable.app-1783170438259.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/20370c82-5080-43bf-9371-ccbec5e7da09/id-preview-e3627301--671b4bbd-b052-4b01-8e2e-958d08f8e500.lovable.app-1783170438259.png" },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/20370c82-5080-43bf-9371-ccbec5e7da09/id-preview-e3627301--671b4bbd-b052-4b01-8e2e-958d08f8e500.lovable.app-1783170438259.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/20370c82-5080-43bf-9371-ccbec5e7da09/id-preview-e3627301--671b4bbd-b052-4b01-8e2e-958d08f8e500.lovable.app-1783170438259.png",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -20,17 +19,27 @@ import {
 } from "@/components/ui/form";
 
 const formSchema = z.object({
-  name: z.string()
+  name: z
+    .string()
     .min(2, "Name muss mindestens 2 Zeichen lang sein")
     .max(50, "Name darf maximal 50 Zeichen lang sein")
     .regex(/^[a-zA-ZäöüÄÖÜß\s]+$/, "Name darf nur Buchstaben und Leerzeichen enthalten"),
-  email: z.string()
+  email: z
+    .string()
     .min(1, "E-Mail ist erforderlich")
-    .regex(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, "Bitte geben Sie eine gültige E-Mail-Adresse ein"),
-  phone: z.string()
+    .regex(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+      "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    ),
+  phone: z
+    .string()
     .optional()
-    .refine((val) => !val || /^[\d\s\-\+\(\)]+$/.test(val), "Telefonnummer darf nur Zahlen, Leerzeichen und Sonderzeichen enthalten"),
-  message: z.string()
+    .refine(
+      (val) => !val || /^[\d\s+()-]+$/.test(val),
+      "Telefonnummer darf nur Zahlen, Leerzeichen und Sonderzeichen enthalten",
+    ),
+  message: z
+    .string()
     .min(10, "Nachricht muss mindestens 10 Zeichen lang sein")
     .max(1000, "Nachricht darf maximal 1000 Zeichen lang sein"),
 });
@@ -39,7 +48,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 const Contact = () => {
   const { toast } = useToast();
-  
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -99,7 +108,10 @@ const Contact = () => {
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
-            <Link to="/" className="inline-flex items-center text-primary hover:text-primary/80 transition-colors">
+            <Link
+              to="/"
+              className="inline-flex items-center text-primary hover:text-primary/80 transition-colors"
+            >
               <ArrowLeft className="mr-2 h-4 w-4" />
               Zurück zur Startseite
             </Link>
@@ -191,7 +203,7 @@ const Contact = () => {
                         )}
                       />
                     </div>
-                    
+
                     <div>
                       <FormField
                         control={form.control}

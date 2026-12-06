@@ -1,27 +1,69 @@
-
-import { Award, Building2, CheckCircle, Clock, Home, ShieldCheck, Users, Wrench } from "lucide-react";
+import {
+  Award,
+  Building2,
+  CheckCircle,
+  Clock,
+  Home,
+  ShieldCheck,
+  Users,
+  Wrench,
+} from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const AdvantagesSection = () => {
   const advantages = [
-    { icon: Clock, text: "Schnelle Bauzeit", detail: "Termine bleiben transparent und realistisch." },
-    { icon: CheckCircle, text: "Hochwertige Materialien", detail: "Robuste Loesungen statt schneller Kompromisse." },
-    { icon: Users, text: "Erfahrenes Team", detail: "Eingespielte Arbeitsschritte und klare Kommunikation." },
-    { icon: Home, text: "Komplettservice", detail: "Planung, Ausfuehrung und Abschluss aus einer Hand." }
+    {
+      icon: Clock,
+      text: "Schnelle Bauzeit",
+      detail: "Termine bleiben transparent und realistisch.",
+    },
+    {
+      icon: CheckCircle,
+      text: "Hochwertige Materialien",
+      detail: "Robuste Loesungen statt schneller Kompromisse.",
+    },
+    {
+      icon: Users,
+      text: "Erfahrenes Team",
+      detail: "Eingespielte Arbeitsschritte und klare Kommunikation.",
+    },
+    {
+      icon: Home,
+      text: "Komplettservice",
+      detail: "Planung, Ausfuehrung und Abschluss aus einer Hand.",
+    },
   ];
 
   const trustPoints = [
-    { icon: Award, title: "20+ Jahre Erfahrung", text: "Langjährige Praxis im Wohnungsbau und bei anspruchsvollen Innenausbau-Projekten." },
-    { icon: Wrench, title: "Moderne Trockenbautechnik", text: "Spezialisiert auf zeitgemäße Trockenbau-Lösungen für Wohnräume." },
-    { icon: ShieldCheck, title: "Zertifizierte Handwerker", text: "Ein qualifiziertes Team mit sauberem Anspruch an jedes Detail." },
-    { icon: Building2, title: "500+ Wohnprojekte", text: "Bereits über 500 erfolgreich abgeschlossene Projekte für zufriedene Kunden." },
+    {
+      icon: Award,
+      title: "20+ Jahre Erfahrung",
+      text: "Langjährige Praxis im Wohnungsbau und bei anspruchsvollen Innenausbau-Projekten.",
+    },
+    {
+      icon: Wrench,
+      title: "Moderne Trockenbautechnik",
+      text: "Spezialisiert auf zeitgemäße Trockenbau-Lösungen für Wohnräume.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Zertifizierte Handwerker",
+      text: "Ein qualifiziertes Team mit sauberem Anspruch an jedes Detail.",
+    },
+    {
+      icon: Building2,
+      title: "500+ Wohnprojekte",
+      text: "Bereits über 500 erfolgreich abgeschlossene Projekte für zufriedene Kunden.",
+    },
   ];
 
   return (
     <section id="vorteile" className="bg-[#f4f0e7] px-4 py-12 md:px-6 md:py-20">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mx-auto mb-7 max-w-2xl md:mb-10 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-[#7d755f]">Warum wir?</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-[#7d755f]">
+            Warum wir?
+          </p>
           <h2 className="text-4xl font-semibold leading-tight text-[#111111] md:whitespace-nowrap md:text-5xl lg:text-6xl">
             Ruhige Arbeit, sauberes Ergebnis.
           </h2>
@@ -42,7 +84,9 @@ const AdvantagesSection = () => {
 
         <div className="mt-10 md:mt-16">
           <ScrollReveal className="mx-auto mb-7 max-w-3xl md:mb-10 text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-[#7d755f]">Warum unser Team die beste Wahl ist</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-[#7d755f]">
+              Warum unser Team die beste Wahl ist
+            </p>
             <h3 className="text-3xl font-semibold leading-tight text-[#111111] md:text-5xl">
               Erfahrung, Fachwissen und echte Verantwortung.
             </h3>
@@ -59,7 +103,6 @@ const AdvantagesSection = () => {
               </ScrollReveal>
             ))}
           </div>
-
         </div>
       </div>
     </section>

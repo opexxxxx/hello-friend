@@ -3,15 +3,51 @@ import ScrollReveal from "@/components/ScrollReveal";
 
 const ServicesSection = () => {
   const services = [
-    { icon: Home, title: "Trockenbau", description: "Waende, Decken und Raumaufteilung sauber geplant und umgesetzt." },
-    { icon: Building, title: "Stuckarbeiten", description: "Dekorative Details fuer Decken, Waende und Fassaden." },
-    { icon: Palette, title: "Malerarbeiten", description: "Innen und aussen mit ruhiger Vorbereitung und sauberem Abschluss." },
-    { icon: Brush, title: "Fliesenleger", description: "Badezimmer, Kueche und Bodenflaechen fachgerecht verlegt." },
-    { icon: Hammer, title: "Fassade", description: "Sanierung, Ausbesserung und Gestaltung fuer einen starken Eindruck." },
-    { icon: Truck, title: "Transport", description: "Material, Entsorgung und Aufraeumarbeiten passend zum Projekt." },
-    { icon: Wrench, title: "Innenausbau", description: "Kompletter Ausbau mit Blick fuer Funktion und Oberflaeche." },
-    { icon: Zap, title: "Strom", description: "Koordinierte Elektroarbeiten im Rahmen Ihrer Renovierung." },
-    { icon: Droplets, title: "Wasser", description: "Sanitaeranschluesse und Wasserarbeiten fuer Bad und Kueche." },
+    {
+      icon: Home,
+      title: "Trockenbau",
+      description: "Waende, Decken und Raumaufteilung sauber geplant und umgesetzt.",
+    },
+    {
+      icon: Building,
+      title: "Stuckarbeiten",
+      description: "Dekorative Details fuer Decken, Waende und Fassaden.",
+    },
+    {
+      icon: Palette,
+      title: "Malerarbeiten",
+      description: "Innen und aussen mit ruhiger Vorbereitung und sauberem Abschluss.",
+    },
+    {
+      icon: Brush,
+      title: "Fliesenleger",
+      description: "Badezimmer, Kueche und Bodenflaechen fachgerecht verlegt.",
+    },
+    {
+      icon: Hammer,
+      title: "Fassade",
+      description: "Sanierung, Ausbesserung und Gestaltung fuer einen starken Eindruck.",
+    },
+    {
+      icon: Truck,
+      title: "Transport",
+      description: "Material, Entsorgung und Aufraeumarbeiten passend zum Projekt.",
+    },
+    {
+      icon: Wrench,
+      title: "Innenausbau",
+      description: "Kompletter Ausbau mit Blick fuer Funktion und Oberflaeche.",
+    },
+    {
+      icon: Zap,
+      title: "Strom",
+      description: "Koordinierte Elektroarbeiten im Rahmen Ihrer Renovierung.",
+    },
+    {
+      icon: Droplets,
+      title: "Wasser",
+      description: "Sanitaeranschluesse und Wasserarbeiten fuer Bad und Kueche.",
+    },
   ];
 
   return (
@@ -19,7 +55,9 @@ const ServicesSection = () => {
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-7 text-center md:mb-10">
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-[#7d755f]">Unsere Leistungen</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-[#7d755f]">
+              Unsere Leistungen
+            </p>
             <h2 className="text-4xl font-semibold leading-tight text-[#111111] md:whitespace-nowrap md:text-5xl lg:text-6xl">
               Alles, was Ihr Zuhause weiterbringt.
             </h2>

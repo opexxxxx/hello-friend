@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Wrench, CheckCircle, Clock, ArrowLeft, Phone, Award } from "lucide-react";
@@ -9,7 +8,7 @@ const Renovierung = () => {
     "Über 20 Jahre Erfahrung in der Renovierung",
     "Mehr als 300 erfolgreich renovierte Objekte",
     "Moderne und nachhaltige Renovierungslösungen",
-    "Komplette Altbausanierungen mit Trockenbau"
+    "Komplette Altbausanierungen mit Trockenbau",
   ];
 
   const projectImages = [
@@ -17,20 +16,21 @@ const Renovierung = () => {
       src: "https://images.unsplash.com/photo-1721322800607-8c38375eef04?w=500&h=300&fit=crop",
       alt: "Renoviertes Wohnzimmer",
       title: "Moderne Wohnraumgestaltung",
-      description: "Komplette Renovierung eines Altbau-Wohnzimmers mit neuen Trockenbaukonstruktionen"
+      description:
+        "Komplette Renovierung eines Altbau-Wohnzimmers mit neuen Trockenbaukonstruktionen",
     },
     {
       src: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=500&h=300&fit=crop",
       alt: "Renovierte Fassade",
       title: "Fassadensanierung",
-      description: "Professionelle Außensanierung mit modernen Dämmsystemen"
+      description: "Professionelle Außensanierung mit modernen Dämmsystemen",
     },
     {
       src: "https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?w=500&h=300&fit=crop",
       alt: "Innenraumrenovierung",
       title: "Innenraummodernisierung",
-      description: "Stilvolle Renovierung mit optimaler Raumaufteilung"
-    }
+      description: "Stilvolle Renovierung mit optimaler Raumaufteilung",
+    },
   ];
 
   return (
@@ -57,7 +57,9 @@ const Renovierung = () => {
       {/* Experience */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Unsere Erfahrung spricht für sich</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">
+            Unsere Erfahrung spricht für sich
+          </h2>
           <div className="max-w-4xl mx-auto">
             <div className="grid md:grid-cols-2 gap-8 mb-12">
               {experience.map((item, index) => (
@@ -67,20 +69,22 @@ const Renovierung = () => {
                 </div>
               ))}
             </div>
-            
+
             <div className="bg-secondary/20 p-8 rounded-lg">
               <h3 className="text-2xl font-semibold mb-4 flex items-center">
                 <Clock className="mr-3 h-6 w-6 text-primary" />
                 Jahrzehntelange Expertise
               </h3>
               <p className="text-muted-foreground mb-4">
-                Seit über 20 Jahren renovieren wir erfolgreich Wohn- und Geschäftsräume in der gesamten Region. 
-                Unser Team hat sich auf die Herausforderungen von Altbauten spezialisiert und weiß genau, 
-                worauf es bei einer professionellen Renovierung ankommt.
+                Seit über 20 Jahren renovieren wir erfolgreich Wohn- und Geschäftsräume in der
+                gesamten Region. Unser Team hat sich auf die Herausforderungen von Altbauten
+                spezialisiert und weiß genau, worauf es bei einer professionellen Renovierung
+                ankommt.
               </p>
               <p className="text-muted-foreground">
-                Von der behutsamen Sanierung denkmalgeschützter Gebäude bis hin zur kompletten Modernisierung 
-                von Wohnungen - wir haben das Know-how und die Erfahrung für jedes Renovierungsprojekt.
+                Von der behutsamen Sanierung denkmalgeschützter Gebäude bis hin zur kompletten
+                Modernisierung von Wohnungen - wir haben das Know-how und die Erfahrung für jedes
+                Renovierungsprojekt.
               </p>
             </div>
           </div>
@@ -95,8 +99,8 @@ const Renovierung = () => {
             {projectImages.map((project, index) => (
               <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow">
                 <div className="aspect-video relative overflow-hidden">
-                  <img 
-                    src={project.src} 
+                  <img
+                    src={project.src}
                     alt={project.alt}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
@@ -105,9 +109,7 @@ const Renovierung = () => {
                   <CardTitle className="text-xl">{project.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className="text-base">
-                    {project.description}
-                  </CardDescription>
+                  <CardDescription className="text-base">{project.description}</CardDescription>
                 </CardContent>
               </Card>
             ))}
@@ -118,25 +120,30 @@ const Renovierung = () => {
       {/* Specialties */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Unsere Renovierungs-Spezialitäten</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">
+            Unsere Renovierungs-Spezialitäten
+          </h2>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {[
               {
                 title: "Altbausanierung",
-                description: "Behutsame Modernisierung historischer Gebäude unter Erhaltung des ursprünglichen Charakters"
+                description:
+                  "Behutsame Modernisierung historischer Gebäude unter Erhaltung des ursprünglichen Charakters",
               },
               {
                 title: "Badezimmer-Renovierung",
-                description: "Komplette Badsanierung mit modernen Trockenbau-Lösungen für optimale Feuchtigkeitsregulierung"
+                description:
+                  "Komplette Badsanierung mit modernen Trockenbau-Lösungen für optimale Feuchtigkeitsregulierung",
               },
               {
                 title: "Küchen-Modernisierung",
-                description: "Professionelle Küchenrenovierung mit funktionalen Trockenbau-Elementen"
+                description:
+                  "Professionelle Küchenrenovierung mit funktionalen Trockenbau-Elementen",
               },
               {
                 title: "Dachgeschoss-Ausbau",
-                description: "Verwandlung ungenutzter Dachböden in moderne Wohnräume"
-              }
+                description: "Verwandlung ungenutzter Dachböden in moderne Wohnräume",
+              },
             ].map((specialty, index) => (
               <Card key={index} className="hover:shadow-lg transition-shadow">
                 <CardHeader>
@@ -146,9 +153,7 @@ const Renovierung = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className="text-base">
-                    {specialty.description}
-                  </CardDescription>
+                  <CardDescription className="text-base">{specialty.description}</CardDescription>
                 </CardContent>
               </Card>
             ))}
@@ -161,7 +166,8 @@ const Renovierung = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-6">Bereit für Ihre Renovierung?</h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Lassen Sie uns Ihre Renovierungsträume verwirklichen. Mit unserer Erfahrung wird Ihr Projekt zum Erfolg.
+            Lassen Sie uns Ihre Renovierungsträume verwirklichen. Mit unserer Erfahrung wird Ihr
+            Projekt zum Erfolg.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/#contact">

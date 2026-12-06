@@ -17,17 +17,27 @@ import {
 } from "@/components/ui/form";
 
 const formSchema = z.object({
-  name: z.string()
+  name: z
+    .string()
     .min(2, "Name muss mindestens 2 Zeichen lang sein")
     .max(50, "Name darf maximal 50 Zeichen lang sein")
     .regex(/^[a-zA-ZäöüÄÖÜß\s]+$/, "Name darf nur Buchstaben und Leerzeichen enthalten"),
-  email: z.string()
+  email: z
+    .string()
     .min(1, "E-Mail ist erforderlich")
-    .regex(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, "Bitte geben Sie eine gültige E-Mail-Adresse ein"),
-  phone: z.string()
+    .regex(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+      "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    ),
+  phone: z
+    .string()
     .optional()
-    .refine((val) => !val || /^[\d\s\-\+\(\)]+$/.test(val), "Telefonnummer darf nur Zahlen, Leerzeichen und Sonderzeichen enthalten"),
-  message: z.string()
+    .refine(
+      (val) => !val || /^[\d\s+()-]+$/.test(val),
+      "Telefonnummer darf nur Zahlen, Leerzeichen und Sonderzeichen enthalten",
+    ),
+  message: z
+    .string()
     .min(10, "Nachricht muss mindestens 10 Zeichen lang sein")
     .max(1000, "Nachricht darf maximal 1000 Zeichen lang sein"),
 });
@@ -107,7 +117,10 @@ const ContactSection = () => {
               </div>
               <div>
                 <h3 className="text-lg font-semibold">Email</h3>
-                <a href="mailto:info@mario-handwerker.com" className="mt-1 inline-block max-w-full break-all text-base underline underline-offset-2">
+                <a
+                  href="mailto:info@mario-handwerker.com"
+                  className="mt-1 inline-block max-w-full break-all text-base underline underline-offset-2"
+                >
                   info@mario-handwerker.com
                 </a>
               </div>
@@ -162,7 +175,9 @@ const ContactSection = () => {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-base font-medium text-[#0b1220]">Telefon</FormLabel>
+                      <FormLabel className="text-base font-medium text-[#0b1220]">
+                        Telefon
+                      </FormLabel>
                       <FormControl>
                         <Input
                           placeholder="Ihre Telefonnummer"
@@ -180,7 +195,9 @@ const ContactSection = () => {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-base font-medium text-[#0b1220]">Nachricht*</FormLabel>
+                      <FormLabel className="text-base font-medium text-[#0b1220]">
+                        Nachricht*
+                      </FormLabel>
                       <FormControl>
                         <Textarea
                           placeholder="Beschreiben Sie Ihr Projekt..."

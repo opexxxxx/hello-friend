@@ -1,4 +1,3 @@
-
 import { Link } from "@tanstack/react-router";
 
 const Footer = () => {
@@ -12,7 +11,7 @@ const Footer = () => {
               Ihr zuverlässiger Partner für alle Handwerksleistungen
             </p>
           </div>
-          
+
           <div className="flex flex-wrap justify-center gap-8 pt-8 border-t border-primary-foreground/20">
             <Link
               to="/contact"
@@ -20,20 +19,20 @@ const Footer = () => {
             >
               Kontakt
             </Link>
-            <Link 
-              to="/impressum" 
+            <Link
+              to="/impressum"
               className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
             >
               Impressum
             </Link>
-            <Link 
+            <Link
               to="/datenschutz"
               className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
             >
               Datenschutz
             </Link>
           </div>
-          
+
           <div className="text-center text-sm text-primary-foreground/60 mt-8">
             © {new Date().getFullYear()} Allaround-Handwerker. Alle Rechte vorbehalten.
           </div>
