@@ -1,8 +1,37 @@
-import type { Database } from "@/integrations/supabase/types";
-import { sendLovableEmail } from "@lovable.dev/email-js";
+import type { Database, Json } from "@/integrations/supabase/types";
+import { sendLovableEmail, type EmailSendRequest } from "@lovable.dev/email-js";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createFileRoute } from "@tanstack/react-router";
-import type { RouteServerOptions } from "@tanstack/start-client-core";
+type QueuePayload = EmailSendRequest & {
+  [key: string]: Json | undefined;
+  queued_at?: string;
+};
+
+function isQueuePayload(value: Json): value is QueuePayload {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return false;
+  }
+
+  const required = ["to", "from", "subject", "html", "text"];
+  const optional = [
+    "run_id",
+    "sender_domain",
+    "purpose",
+    "label",
+    "idempotency_key",
+    "unsubscribe_token",
+    "message_id",
+    "queued_at",
+    "reply_to",
+    "identity_id",
+  ];
+
+  return (
+    required.every((key) => typeof value[key] === "string") &&
+    optional.every((key) => value[key] === undefined || typeof value[key] === "string") &&
+    (value.test_mode === undefined || typeof value.test_mode === "boolean")
+  );
+}
 
 const MAX_RETRIES = 5;
 const DEFAULT_BATCH_SIZE = 10;
@@ -40,13 +69,17 @@ function getRetryAfterSeconds(error: unknown): number {
 async function moveToDlq(
   supabase: SupabaseClient<Database>,
   queue: string,
-  msg: { msg_id: number; message: Record<string, unknown> },
+  msg: { msg_id: number; message: Json },
   reason: string,
 ): Promise<void> {
   const payload = msg.message;
+  if (!isQueuePayload(payload)) {
+    console.error("Invalid DLQ payload", { queue, msg_id: msg.msg_id });
+    return;
+  }
   await supabase.from("email_send_log").insert({
     message_id: payload.message_id,
-    template_name: (payload.label || queue) as string,
+    template_name: payload.label || queue,
     recipient_email: payload.to,
     status: "dlq",
     error_message: reason,
@@ -171,6 +204,13 @@ export const Route = createFileRoute("/lovable/email/queue/process")({
           for (let i = 0; i < messages.length; i++) {
             const msg = messages[i];
             const payload = msg.message;
+            if (!isQueuePayload(payload)) {
+              console.error("Invalid email payload", {
+                queue,
+                msg_id: msg.msg_id,
+              });
+              continue;
+            }
             const failedAttempts =
               payload?.message_id && typeof payload.message_id === "string"
                 ? (failedAttemptsByMessageId.get(payload.message_id) ?? 0)
@@ -179,7 +219,18 @@ export const Route = createFileRoute("/lovable/email/queue/process")({
             // Drop expired messages (TTL exceeded).
             // Prefer payload.queued_at when present; fall back to PGMQ's enqueued_at
             // which is always set by the queue.
-            const queuedAt = payload.queued_at ?? msg.enqueued_at;
+            const queuedAt =
+              payload.queued_at ??
+              ("enqueued_at" in msg && typeof msg.enqueued_at === "string"
+                ? msg.enqueued_at
+                : undefined);
+
+            if (!queuedAt || !Number.isFinite(Date.parse(queuedAt))) {
+              console.warn("Missing or invalid email timestamp", {
+                queue,
+                msg_id: msg.msg_id,
+              });
+            }
             if (queuedAt) {
               const ageMs = Date.now() - new Date(queuedAt).getTime();
               const maxAgeMs = ttlMinutes[queue] * 60 * 1000;
