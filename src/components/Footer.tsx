@@ -38,7 +38,8 @@ const Footer = () => {
 
           <div className="text-center text-sm text-primary-foreground/60 mt-8">
             © {new Date().getFullYear()} Mario Handwerker. Alle Rechte vorbehalten.
-            <p className="mt-3">
+            {" - "}
+            <span>
               Webdesign:{" "}
               <a
                 href="https://replace-it.eu"
@@ -48,7 +49,7 @@ const Footer = () => {
               >
                 AZ Digital
               </a>
-            </p>
+            </span>
           </div>
         </div>
       </div>
