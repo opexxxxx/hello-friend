@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-// TODO: set to production domain once published, e.g. "https://mario-handwerker.com"
-const BASE_URL = "";
+const BASE_URL = "https://mario-handwerker.com";
 
 interface SitemapEntry {
   path: string;
@@ -13,7 +12,20 @@ interface SitemapEntry {
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
+        const hostname = new URL(request.url).hostname;
+
+        if (hostname !== "mario-handwerker.com" && hostname !== "www.mario-handwerker.com") {
+          return new Response("Not Found", {
+            status: 404,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8",
+              "X-Robots-Tag": "noindex, nofollow",
+              "Cache-Control": "no-store",
+            },
+          });
+        }
+
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/renovierung", changefreq: "monthly", priority: "0.8" },
