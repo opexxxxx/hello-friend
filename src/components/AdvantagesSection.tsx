@@ -20,7 +20,7 @@ const AdvantagesSection = () => {
     {
       icon: CheckCircle,
       text: "Hochwertige Materialien",
-      detail: "Robuste Loesungen statt schneller Kompromisse.",
+      detail: "Robuste Lösungen statt schneller Kompromisse.",
     },
     {
       icon: Users,
@@ -30,7 +30,7 @@ const AdvantagesSection = () => {
     {
       icon: Home,
       text: "Komplettservice",
-      detail: "Planung, Ausfuehrung und Abschluss aus einer Hand.",
+      detail: "Planung, Ausführung und Abschluss aus einer Hand.",
     },
   ];
 

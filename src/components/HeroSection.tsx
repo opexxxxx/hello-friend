@@ -117,7 +117,7 @@ const HeroSection = () => {
                 </Button>
               </Link>
               <p className="max-w-xs text-sm font-medium leading-relaxed text-[#403d34]">
-                Allaround-Handwerker fuer Trockenbau, Malerarbeiten, Fliesen, Innenausbau und mehr.
+                Allround-Handwerker für Trockenbau, Malerarbeiten, Fliesen, Innenausbau und mehr.
               </p>
             </div>
           </div>
@@ -137,17 +137,17 @@ const HeroSection = () => {
             {
               icon: Hammer,
               title: "Handwerk mit Plan",
-              text: "Klare Absprachen, saubere Ausfuehrung und ein Ergebnis, das zum Alltag passt.",
+              text: "Klare Absprachen, saubere Ausführung und ein Ergebnis, das zum Alltag passt.",
             },
             {
               icon: Wrench,
               title: "Komplettservice",
-              text: "Von kleinen Reparaturen bis zu groesseren Umbauten koordinieren wir die Arbeiten.",
+              text: "Von kleinen Reparaturen bis zu größeren Umbauten koordinieren wir die Arbeiten.",
             },
             {
               icon: Brush,
               title: "Sichtbar sauber",
-              text: "Oberflaechen, Details und Abschlussarbeiten bekommen die Aufmerksamkeit, die sie brauchen.",
+              text: "Oberflächen, Details und Abschlussarbeiten bekommen die Aufmerksamkeit, die sie brauchen.",
             },
           ].map((item, index) => (
             <div key={item.title} className="p-4 text-[#26231d] sm:p-6 md:p-8">
