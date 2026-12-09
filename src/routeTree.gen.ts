@@ -13,10 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
-import { Route as NeugestaltungRouteImport } from './routes/neugestaltung'
-import { Route as RenovierungRouteImport } from './routes/renovierung'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as WohnungsbauRouteImport } from './routes/wohnungsbau'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 
 const IndexRoute = IndexRouteImport.update({
@@ -39,24 +36,9 @@ const ImpressumRoute = ImpressumRouteImport.update({
   path: '/impressum',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NeugestaltungRoute = NeugestaltungRouteImport.update({
-  id: '/neugestaltung',
-  path: '/neugestaltung',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RenovierungRoute = RenovierungRouteImport.update({
-  id: '/renovierung',
-  path: '/renovierung',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WohnungsbauRoute = WohnungsbauRouteImport.update({
-  id: '/wohnungsbau',
-  path: '/wohnungsbau',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailQueueProcessRoute =
@@ -71,10 +53,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
-  '/neugestaltung': typeof NeugestaltungRoute
-  '/renovierung': typeof RenovierungRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/wohnungsbau': typeof WohnungsbauRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRoutesByTo {
@@ -82,10 +61,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
-  '/neugestaltung': typeof NeugestaltungRoute
-  '/renovierung': typeof RenovierungRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/wohnungsbau': typeof WohnungsbauRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRoutesById {
@@ -94,10 +70,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
-  '/neugestaltung': typeof NeugestaltungRoute
-  '/renovierung': typeof RenovierungRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/wohnungsbau': typeof WohnungsbauRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
 }
 export interface FileRouteTypes {
@@ -107,10 +80,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/datenschutz'
     | '/impressum'
-    | '/neugestaltung'
-    | '/renovierung'
     | '/sitemap.xml'
-    | '/wohnungsbau'
     | '/lovable/email/queue/process'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -118,10 +88,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/datenschutz'
     | '/impressum'
-    | '/neugestaltung'
-    | '/renovierung'
     | '/sitemap.xml'
-    | '/wohnungsbau'
     | '/lovable/email/queue/process'
   id:
     | '__root__'
@@ -129,10 +96,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/datenschutz'
     | '/impressum'
-    | '/neugestaltung'
-    | '/renovierung'
     | '/sitemap.xml'
-    | '/wohnungsbau'
     | '/lovable/email/queue/process'
   fileRoutesById: FileRoutesById
 }
@@ -141,10 +105,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DatenschutzRoute: typeof DatenschutzRoute
   ImpressumRoute: typeof ImpressumRoute
-  NeugestaltungRoute: typeof NeugestaltungRoute
-  RenovierungRoute: typeof RenovierungRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  WohnungsbauRoute: typeof WohnungsbauRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
 }
 
@@ -178,32 +139,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImpressumRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/neugestaltung': {
-      id: '/neugestaltung'
-      path: '/neugestaltung'
-      fullPath: '/neugestaltung'
-      preLoaderRoute: typeof NeugestaltungRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/renovierung': {
-      id: '/renovierung'
-      path: '/renovierung'
-      fullPath: '/renovierung'
-      preLoaderRoute: typeof RenovierungRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/wohnungsbau': {
-      id: '/wohnungsbau'
-      path: '/wohnungsbau'
-      fullPath: '/wohnungsbau'
-      preLoaderRoute: typeof WohnungsbauRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/queue/process': {
@@ -221,10 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DatenschutzRoute: DatenschutzRoute,
   ImpressumRoute: ImpressumRoute,
-  NeugestaltungRoute: NeugestaltungRoute,
-  RenovierungRoute: RenovierungRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  WohnungsbauRoute: WohnungsbauRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
 }
 export const routeTree = rootRouteImport

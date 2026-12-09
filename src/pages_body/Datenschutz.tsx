@@ -1,3 +1,4 @@
+import PageLayout from "@/components/PageLayout";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
@@ -189,4 +190,10 @@ const Datenschutz = () => (
   </div>
 );
 
-export default Datenschutz;
+const DatenschutzWithLayout = () => (
+  <PageLayout>
+    <Datenschutz />
+  </PageLayout>
+);
+
+export default DatenschutzWithLayout;

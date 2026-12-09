@@ -25,7 +25,7 @@ In `routes/index.tsx`, `contact.tsx`, `impressum.tsx`, `datenschutz.tsx`, `neuge
 - `og:url` als Meta-Eintrag + `<link rel="canonical">` in `links`. Da noch keine Produktionsdomain veröffentlicht ist, **relative Pfade** verwenden (`href: "/"`, `content: "/contact"` etc.) — funktioniert später automatisch mit jeder Domain.
 
 ### 3. Sitemap
-Neue Server-Route `src/routes/sitemap[.]xml.ts` mit allen öffentlichen Pfaden (`/`, `/contact`, `/impressum`, `/datenschutz`, `/neugestaltung`, `/renovierung`, `/wohnungsbau`). `BASE_URL` leer lassen (bis Domain veröffentlicht) — kann später gesetzt werden.
+Neue Server-Route `src/routes/sitemap[.]xml.ts` mit allen öffentlichen Pfaden (`/`, `/contact`, `/impressum`, `/datenschutz`). `BASE_URL` leer lassen (bis Domain veröffentlicht) — kann später gesetzt werden.
 
 ### 4. `public/robots.txt`
 Bleibt wie ist (Allow /). `Sitemap:`-Direktive erst hinzufügen wenn eine finale Domain live ist.

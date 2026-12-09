@@ -1,3 +1,4 @@
+import PageLayout from "@/components/PageLayout";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
@@ -151,4 +152,10 @@ const Impressum = () => {
   );
 };
 
-export default Impressum;
+const ImpressumWithLayout = () => (
+  <PageLayout>
+    <Impressum />
+  </PageLayout>
+);
+
+export default ImpressumWithLayout;
