@@ -69,7 +69,35 @@ Bei jeder Änderung:
 
 ## Kontaktformular
 
-Läuft weiter über **Formspree** (kein Backend-Setup auf Hostinger nötig). Der Endpoint ist im Frontend fest verdrahtet — keine Env-Variablen erforderlich.
+Beide Kontaktformulare verwenden die serverseitige Schnittstelle `/api/contact`.
+
+### SMTP-Konfiguration
+
+- SMTP-Server: `smtp.hostinger.com`
+- Port: `465`
+- Verschlüsselung: TLS
+- Absender: `info@mario-handwerker.com`
+- Empfänger: `info@mario-handwerker.com`
+- Reply-To: E-Mail-Adresse des Kunden
+- Versandbibliothek: Nodemailer
+
+### Hostinger-Umgebungsvariablen
+
+- `SMTP_PASS`: Passwort des geschäftlichen E-Mail-Postfachs.
+- `CONTACT_ALLOWED_ORIGIN`: Exakte URL der jeweiligen Website ohne abschließenden Schrägstrich.
+
+QA-Origin: `https://olivedrab-ostrich-136951.hostingersite.com`
+
+Die Zugangsdaten ausschließlich serverseitig in Hostinger hinterlegen. Keine SMTP-Passwörter in Git, Frontend oder versionierten Env-Dateien speichern.
+
+### Sicherheit
+
+Die API verwendet serverseitige Datenvalidierung, Origin-Prüfung, Honeypot, Größenbegrenzung und ein Versandlimit von fünf Anfragen pro Minute und Node.js-Prozess.
+
+Diese Maßnahmen bieten einen Basisschutz gegen Spam.
+
+Es erfolgt keine automatische Kundenbestätigung und keine Weiterleitung an private Postfächer.
+
 
 ## Troubleshooting
 

@@ -8,7 +8,6 @@ import { Link } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined;
 import {
   Form,
   FormControl,
@@ -19,6 +18,7 @@ import {
 } from "@/components/ui/form";
 
 const formSchema = z.object({
+  website: z.string().optional(),
   name: z
     .string()
     .min(2, "Name muss mindestens 2 Zeichen lang sein")
@@ -52,6 +52,7 @@ const Contact = () => {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      website: "",
       name: "",
       email: "",
       phone: "",
@@ -63,10 +64,7 @@ const Contact = () => {
 
   const handleSubmit = async (values: FormValues) => {
     try {
-      if (!FORMSPREE_ENDPOINT) {
-        throw new Error("Kontaktformular ist noch nicht konfiguriert.");
-      }
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -77,9 +75,13 @@ const Contact = () => {
           email: values.email,
           phone: values.phone || "",
           message: values.message,
-          _subject: `Neue Kontaktanfrage von ${values.name}`,
+          website: values.website || "",
         }),
       });
+      if (response.status === 429) {
+        throw new Error("Zu viele Anfragen. Bitte warten Sie kurz.");
+      }
+
       if (!response.ok) {
         throw new Error("Senden fehlgeschlagen");
       }
@@ -175,6 +177,14 @@ const Contact = () => {
               <CardContent>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+                    <div hidden aria-hidden="true">
+                      <input
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        {...form.register("website")}
+                      />
+                    </div>
                     <div className="grid md:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}

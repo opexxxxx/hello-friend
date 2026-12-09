@@ -6,7 +6,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import ScrollReveal from "@/components/ScrollReveal";
-const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined;
 import {
   Form,
   FormControl,
@@ -17,6 +16,7 @@ import {
 } from "@/components/ui/form";
 
 const formSchema = z.object({
+  website: z.string().optional(),
   name: z
     .string()
     .min(2, "Name muss mindestens 2 Zeichen lang sein")
@@ -50,6 +50,7 @@ const ContactSection = () => {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      website: "",
       name: "",
       email: "",
       phone: "",
@@ -61,10 +62,7 @@ const ContactSection = () => {
 
   const handleSubmit = async (values: FormValues) => {
     try {
-      if (!FORMSPREE_ENDPOINT) {
-        throw new Error("Kontaktformular ist noch nicht konfiguriert.");
-      }
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -75,9 +73,13 @@ const ContactSection = () => {
           email: values.email,
           phone: values.phone || "",
           message: values.message,
-          _subject: `Neue Kontaktanfrage von ${values.name} (Startseite)`,
+          website: values.website || "",
         }),
       });
+      if (response.status === 429) {
+        throw new Error("Zu viele Anfragen. Bitte warten Sie kurz.");
+      }
+
       if (!response.ok) {
         throw new Error("Senden fehlgeschlagen");
       }
@@ -134,6 +136,14 @@ const ContactSection = () => {
           <ScrollReveal delay={120}>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-5">
+                <div hidden aria-hidden="true">
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    {...form.register("website")}
+                  />
+                </div>
                 <FormField
                   control={form.control}
                   name="name"
