@@ -1,3 +1,4 @@
+import PageLayout from "@/components/PageLayout";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -182,4 +183,10 @@ const Renovierung = () => {
   );
 };
 
-export default Renovierung;
+const RenovierungWithLayout = () => (
+  <PageLayout>
+    <Renovierung />
+  </PageLayout>
+);
+
+export default RenovierungWithLayout;

@@ -1,3 +1,4 @@
+import PageLayout from "@/components/PageLayout";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -158,4 +159,10 @@ const Wohnungsbau = () => {
   );
 };
 
-export default Wohnungsbau;
+const WohnungsbauWithLayout = () => (
+  <PageLayout>
+    <Wohnungsbau />
+  </PageLayout>
+);
+
+export default WohnungsbauWithLayout;

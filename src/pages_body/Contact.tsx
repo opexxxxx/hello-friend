@@ -1,3 +1,4 @@
+import PageLayout from "@/components/PageLayout";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -241,4 +242,10 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+const ContactWithLayout = () => (
+  <PageLayout>
+    <Contact />
+  </PageLayout>
+);
+
+export default ContactWithLayout;

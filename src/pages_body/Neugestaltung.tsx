@@ -1,3 +1,4 @@
+import PageLayout from "@/components/PageLayout";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -224,4 +225,10 @@ const Neugestaltung = () => {
   );
 };
 
-export default Neugestaltung;
+const NeugestaltungWithLayout = () => (
+  <PageLayout>
+    <Neugestaltung />
+  </PageLayout>
+);
+
+export default NeugestaltungWithLayout;
