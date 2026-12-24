@@ -5,9 +5,9 @@ import ScrollReveal from "@/components/ScrollReveal";
 const AdvantagesSection = () => {
   const advantages = [
     { icon: Clock, text: "Schnelle Bauzeit", detail: "Termine bleiben transparent und realistisch." },
-    { icon: CheckCircle, text: "Hochwertige Materialien", detail: "Robuste Loesungen statt schneller Kompromisse." },
+    { icon: CheckCircle, text: "Hochwertige Materialien", detail: "Robuste Lösungen statt schneller Kompromisse." },
     { icon: Users, text: "Erfahrenes Team", detail: "Eingespielte Arbeitsschritte und klare Kommunikation." },
-    { icon: Home, text: "Komplettservice", detail: "Planung, Ausfuehrung und Abschluss aus einer Hand." }
+    { icon: Home, text: "Komplettservice", detail: "Planung, Ausführung und Abschluss aus einer Hand." }
   ];
 
   const trustPoints = [

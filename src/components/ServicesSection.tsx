@@ -3,15 +3,15 @@ import ScrollReveal from "@/components/ScrollReveal";
 
 const ServicesSection = () => {
   const services = [
-    { icon: Home, title: "Trockenbau", description: "Waende, Decken und Raumaufteilung sauber geplant und umgesetzt." },
-    { icon: Building, title: "Stuckarbeiten", description: "Dekorative Details fuer Decken, Waende und Fassaden." },
-    { icon: Palette, title: "Malerarbeiten", description: "Innen und aussen mit ruhiger Vorbereitung und sauberem Abschluss." },
-    { icon: Brush, title: "Fliesenleger", description: "Badezimmer, Kueche und Bodenflaechen fachgerecht verlegt." },
-    { icon: Hammer, title: "Fassade", description: "Sanierung, Ausbesserung und Gestaltung fuer einen starken Eindruck." },
-    { icon: Truck, title: "Transport", description: "Material, Entsorgung und Aufraeumarbeiten passend zum Projekt." },
-    { icon: Wrench, title: "Innenausbau", description: "Kompletter Ausbau mit Blick fuer Funktion und Oberflaeche." },
+    { icon: Home, title: "Trockenbau", description: "Wände, Decken und Raumaufteilung sauber geplant und umgesetzt." },
+    { icon: Building, title: "Stuckarbeiten", description: "Dekorative Details für Decken, Wände und Fassaden." },
+    { icon: Palette, title: "Malerarbeiten", description: "Innen und außen mit ruhiger Vorbereitung und sauberem Abschluss." },
+    { icon: Brush, title: "Fliesenleger", description: "Badezimmer, Küche und Bodenflächen fachgerecht verlegt." },
+    { icon: Hammer, title: "Fassade", description: "Sanierung, Ausbesserung und Gestaltung für einen starken Eindruck." },
+    { icon: Truck, title: "Transport", description: "Material, Entsorgung und Aufräumarbeiten passend zum Projekt." },
+    { icon: Wrench, title: "Innenausbau", description: "Kompletter Ausbau mit Blick für Funktion und Oberfläche." },
     { icon: Zap, title: "Strom", description: "Koordinierte Elektroarbeiten im Rahmen Ihrer Renovierung." },
-    { icon: Droplets, title: "Wasser", description: "Sanitaeranschluesse und Wasserarbeiten fuer Bad und Kueche." },
+    { icon: Droplets, title: "Wasser", description: "Sanitäranschlüsse und Wasserarbeiten für Bad und Küche." },
   ];
 
   return (
